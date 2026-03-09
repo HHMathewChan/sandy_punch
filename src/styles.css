@@ -1,0 +1,151 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #1b1b1b;
+  background: #f8f4ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.game {
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1rem;
+}
+
+.nameEditor {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input {
+  width: min(280px, 90vw);
+  padding: 0.5rem 0.7rem;
+  border: 2px solid #1b1b1b;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+
+.arena {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.fistCard,
+.person {
+  background: #fff;
+  border: 2px solid #1b1b1b;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.fistCard h2 {
+  margin-top: 0;
+}
+
+.fistCard select {
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid #3f3f3f;
+  border-radius: 8px;
+}
+
+.animalBadge {
+  font-size: 3rem;
+  margin: 0.7rem 0;
+}
+
+button {
+  border: 2px solid #1b1b1b;
+  border-radius: 9px;
+  background: #ffbc2d;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+.person {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.head {
+  font-size: 2.2rem;
+}
+
+.body {
+  font-size: 4.3rem;
+  transform-origin: top center;
+}
+
+.person.isHit .body,
+.person.isHit .head {
+  animation: shake 0.45s ease;
+}
+
+.impact {
+  position: absolute;
+  top: 1rem;
+  background: #ff5f5f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.impact.left {
+  left: 0.6rem;
+}
+
+.impact.right {
+  right: 0.6rem;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-6px) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(8px) rotate(6deg);
+  }
+  75% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .arena {
+    grid-template-columns: 1fr;
+  }
+}
